@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
 * {
     margin: 0;
     padding: 0;
@@ -50,36 +51,119 @@ body{
     min-height: 85vh;
     display: flex;
     align-items: center;
-    padding: 60px 8%;
+    padding: 60px 7%;
 }
-
+.hero-container{
+    width: 100%;
+    max-width: 1400px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 0.8fr;
+    align-items: center;
+    gap: 70px;
+}
 .hero-content {
     max-width: 750px;
+}
+.hero-card,
+.hero-card code,
+.hero-card pre {
+    font-family: 'JetBrains Mono', monospace;
+}
+/* Code showcase */
+
+.hero-card {
+    position: relative;
+    width: 100%;
+    max-width: 620px;
+    align-self: start;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.hero-card::before {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    background: #6ee7d2;
+    filter: blur(140px);
+    opacity: 0.06;
+    top: 10%;
+    right: 10%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.code-content {
+    padding: 0;
+}
+
+.code-label {
+    color: #6ee7d2;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    margin: 0 0 28px;
+}
+
+.code-content pre,
+.code-content code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 2;
+    letter-spacing: 0;
+    color: #dce6f5;
+}
+
+.code-keyword {
+    color: #c792ea;
+}
+
+.approach-footer{
+    border-top: 1px solid #26364d;
+    margin-top: 20px;
+    padding: 20px 0 0;
+}
+
+.approach-footer p {
+    color: #9aabc4;
+    font-size: 13px;
+    line-height: 2;
+    letter-spacing: 0.3px;
 }
 
 .intro {
     color: #6ee7de;
     letter-spacing: 4px;
-    font-size: 14px;
+    font-size: 20px;
     margin-bottom: 20px;
 }
 
 .hero h1{
-    font-size: 64px;
-    margin-bottom: 10px;
+    font-size: clamp(42px, 6vw, 72px);
+    font-weight: 700;
+    margin-bottom: 15px;
+    letter-spacing: -1.5px;
 }
 
 .hero h2{
     color: #6ee7d2;
-    font-size: 28px;
+    font-size: clamp(20px, 2.5vw, 28px);
+    font-weight: 500;
     margin-bottom: 25px;
+    letter-spacing: 0.5px;
 }
 
 .description {
     color: #9aabc4;
     font-size: 17px;
     line-height: 1.8;
-    max-width: 600px;
+    max-width: 620px;
+    letter-spacing: 0.2px;
 }
 
 .hero-buttons {
@@ -193,8 +277,12 @@ body{
         font-size: 42px;
     }
     .projects-grid {
-    grid-template-columns: 1fr;
-}
+        grid-template-columns: 1fr;
+    }
+    .hero-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
 
 }
 
@@ -373,6 +461,11 @@ body{
 
     .nav-links li {
         padding: 12px 0;
+    }
+
+    .hero-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
     }
 }
 
